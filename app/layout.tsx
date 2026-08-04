@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
+import "./globals.css";
+import Provider from "@/redux/provider";
+import Setup from "./utils/auth/setup";
+import AlertSystem from "./utils/alert/alert";
+
+const poppins = Poppins({ 
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+});
+
+export const metadata: Metadata = {
+  title: "Marketing | Grupo Farrera",
+  description:
+    "Conoce al Departamento de Marketing de Grupo Farrera: cómo trabajamos, nuestro ecosistema y el equipo detrás de cada campaña.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className={`font-sans antialiased`}>
+        <Provider>
+          <Setup />
+          <AlertSystem />
+          {children}
+        </Provider>
+      </body>
+    </html>
+  );
+}
